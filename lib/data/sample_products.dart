@@ -1,0 +1,58 @@
+import '../models/product_model.dart';
+
+const List<Product> sampleProducts = [
+  Product(
+    id: 'p1',
+    name: 'Full-Face ECE 22.06 Kask',
+    category: 'Koruma & Ekipman',
+    price: 8450.0,
+    maintenanceInterval: 'Her 5 yılda veya darbe sonrası değişim',
+    shortSummary: 'Çift vizörlü, havalandırma kanallı tam kapalı kask.',
+    description: 'Günlük sürüş ve uzun yol için uygun, çıkarılabilir iç pedlere sahip ECE 22.06 sertifikalı kask. Vizör contasını ve iç astarı düzenli temizleyerek ömrünü koruyabilirsin.',
+  ),
+  Product(
+    id: 'p2',
+    name: 'Zincir Temizleme ve Yağlama Kiti',
+    category: 'Zincir & Yağlama',
+    price: 1120.0,
+    maintenanceInterval: 'Her 500 - 700 km\'de veya yağmur sonrası',
+    shortSummary: 'O-ring/X-ring uyumlu zincir temizleyici ve sprey yağ.',
+    description: 'Zincirdeki kir ve eski gresi çözüp ardından koruyucu yağ tabakası bırakır. Bakımı orta sehpa veya arka kaldırma sehpasında yapmak işlemi çok kolaylaştırır.',
+  ),
+  Product(
+    id: 'p3',
+    name: '4 Zamanlı Tam Sentetik Motor Yağı (10W-40)',
+    category: 'Zincir & Yağlama',
+    price: 1680.0,
+    maintenanceInterval: 'Her 5.000 - 6.000 km\'de veya yılda 1 kez',
+    shortSummary: 'Islak debriyaj uyumlu yüksek ısı dayanımlı motor yağı.',
+    description: 'Motor içi sürtünmeyi azaltır ve vites geçişlerini akıcı tutar. Değişim sırasında yağ filtresi ve pulun da kontrol edilmesi önerilir.',
+  ),
+  Product(
+    id: 'p4',
+    name: 'Yazlık / Mevsimlik Korumalı Eldiven',
+    category: 'Koruma & Ekipman',
+    price: 2350.0,
+    maintenanceInterval: 'Her sürüş öncesi dikiş ve cırt kontrolü',
+    shortSummary: 'Eklem korumalı, nefes alabilir sürüş eldiveni.',
+    description: 'Avuç içi takviyeli ve parmak/eklem korumalı motosiklet eldiveni. Doğrudan kalorifer üstünde kurutmak deriyi sertleştirebileceği için oda sıcaklığında kurutulmalıdır.',
+  ),
+  Product(
+    id: 'p5',
+    name: 'Lastik Basınç Göstergesi ve Hava Kontrolü',
+    category: 'Lastik & Fren',
+    price: 690.0,
+    maintenanceInterval: 'Haftada 1 kez lastikler soğukken',
+    shortSummary: 'PSI / BAR okuyabilen dijital veya analog basınç ölçer.',
+    description: 'Doğru lastik basıncı yol tutuşunu, fren mesafesini ve lastik ömrünü doğrudan etkiler. Değerleri her zaman üretici kitapçığındaki soğuk lastik verisine göre ayarla.',
+  ),
+  Product(
+    id: 'p6',
+    name: 'Fren Balatası ve Hidrolik Kontrol Seti',
+    category: 'Lastik & Fren',
+    price: 1950.0,
+    maintenanceInterval: 'Her 6.000 km\'de görsel kalınlık kontrolü',
+    shortSummary: 'Ön/arka fren balata kontrolü ve disk temizliği için bakım.',
+    description: 'Fren balata kalınlığını ve hidrolik haznesindeki seviye/renk durumunu düzenli kontrol etmek güvenli duruş mesafesi için kritik öneme sahiptir.',
+  ),
+];
