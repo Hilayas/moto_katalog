@@ -1,17 +1,27 @@
-# moto_katalog
+# Moto Katalog — Mobil Ekipman ve Bakım Katalog Uygulaması
 
-A new Flutter project.
+**Moto Katalog**, motosiklet ekipmanları ve bakım ürünlerini (`Koruma & Ekipman`, `Zincir & Yağlama`, `Lastik & Fren`) arama, kategori filtreleme ve `GridView.builder` ızgara düzeniyle listeleyen **Flutter** tabanlı mobil uygulamadır.
 
-## Getting Started
+## Özellikler
 
-This project is a starting point for a Flutter application.
+* **Izgara Katalog Görünümü:** `CatalogScreen` içinde `GridView.builder` (`SliverGridDelegateWithFixedCrossAxisCount`) ile 2 sütunlu ürün listeleme ve isteğe bağlı liste görünümüne geçiş.
+* **Arama ve Kategori Filtreleme:** Ürün adı, kısa özet ve kategoriye göre anlık filtreleme.
+* **Ürün Kartı ve Detay Akışı:** `ProductCard` bileşeni üzerinden `ProductDetailScreen` ekranına geçiş.
 
-A few resources to get you started if this is your first Flutter project:
+## Proje Yapısı
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```text
+moto_katalog/
+├── lib/
+│   ├── data/
+│   │   └── sample_products.dart
+│   ├── models/
+│   │   └── product_model.dart
+│   ├── screens/
+│   │   ├── catalog_screen.dart
+│   │   └── product_detail_screen.dart
+│   ├── widgets/
+│   │   └── product_card.dart
+│   └── main.dart
+├── pubspec.yaml
+└── README.md

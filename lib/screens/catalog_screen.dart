@@ -22,6 +22,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   String _selectedCategory = 'Tümü';
   String _searchQuery = '';
+  bool _isGridView = true;
 
   List<Product> get _filteredProducts {
     return sampleProducts.where((product) {
@@ -37,12 +38,32 @@ class _CatalogScreenState extends State<CatalogScreen> {
     }).toList();
   }
 
+  void _openDetail(Product product) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => ProductDetailScreen(product: product)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final products = _filteredProducts;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Moto Ekipman & Bakım')),
+      appBar: AppBar(
+        title: const Text('Moto Ekipman & Bakım'),
+        actions: [
+          IconButton(
+            tooltip: _isGridView ? 'Liste görünümü' : 'Izgara görünümü',
+            icon: Icon(_isGridView ? Icons.view_list : Icons.grid_view),
+            onPressed: () {
+              setState(() {
+                _isGridView = !_isGridView;
+              });
+            },
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -89,23 +110,33 @@ class _CatalogScreenState extends State<CatalogScreen> {
           Expanded(
             child: products.isEmpty
                 ? const Center(child: Text('Aramanıza uygun ürün bulunamadı.'))
+                : _isGridView
+                ? GridView.builder(
+                    padding: const EdgeInsets.all(16),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 0.72,
+                        ),
+                    itemCount: products.length,
+                    itemBuilder: (context, index) {
+                      final product = products[index];
+                      return ProductCard(
+                        product: product,
+                        onTap: () => _openDetail(product),
+                      );
+                    },
+                  )
                 : ListView.builder(
                     padding: const EdgeInsets.all(16),
                     itemCount: products.length,
                     itemBuilder: (context, index) {
                       final product = products[index];
-
                       return ProductCard(
                         product: product,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  ProductDetailScreen(product: product),
-                            ),
-                          );
-                        },
+                        onTap: () => _openDetail(product),
                       );
                     },
                   ),
